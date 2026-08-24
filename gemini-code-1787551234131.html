@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LG디스커버리랩 3C 분석 및 성장전략 인포그래픽</title>
 <style>
     @page { size: A4; margin: 15mm; background-color: #f7f9fa; }
@@ -45,15 +46,14 @@
     
     /* Stats Row */
     .stats-container { 
-        display: table; 
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
         width: 100%; 
-        border-spacing: 15px; 
-        margin-left: -15px; 
-        margin-right: -15px; 
     }
     .stat-box { 
-        display: table-cell; 
-        width: 25%; 
+        flex: 1;
+        min-width: 180px;
         background-color: #f8f9fa; 
         text-align: center; 
         padding: 25px 10px; 
@@ -246,271 +246,70 @@
         <table>
             <thead>
                 <tr>
-                    <th width="16%">```html
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LG디스커버리랩 3C 분석 및 글로벌 전략 인포그래픽</title>
-    <style>
-        @import url('[https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css](https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css)');
+                    <th width="16%">기관명</th>
+                    <th width="14%">청소년<br>전용성</th>
+                    <th width="14%">상설성</th>
+                    <th width="14%">무료<br>접근성</th>
+                    <th width="14%">규모<br>(100명+)</th>
+                    <th width="28%">주요 해석</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background-color: #fff5f7;">
+                    <td class="table-strong">LG디스커버리랩</td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill highlight" style="width: 100%;"></div></div></td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill highlight" style="width: 100%;"></div></div></td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill highlight" style="width: 100%;"></div></div></td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill highlight" style="width: 100%;"></div></div></td>
+                    <td class="table-strong">네 조건 동시 충족</td>
+                </tr>
+                <tr>
+                    <td>삼성 갤럭시 AI</td>
+                    <td>4 <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div></td>
+                    <td>3 <div class="bar-bg"><div class="bar-fill" style="width: 60%;"></div></div></td>
+                    <td>4 <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div></td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div></td>
+                    <td>학교 현장 도달 우위</td>
+                </tr>
+                <tr>
+                    <td>SKT 행복 AI</td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div></td>
+                    <td>3 <div class="bar-bg"><div class="bar-fill" style="width: 60%;"></div></div></td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div></td>
+                    <td>4 <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div></td>
+                    <td>사회적 배려 대상 특화</td>
+                </tr>
+                <tr>
+                    <td>SW미래채움</td>
+                    <td>4 <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div></td>
+                    <td>4 <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div></td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div></td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div></td>
+                    <td>전국 공공센터·방문형</td>
+                </tr>
+                <tr>
+                    <td>카카오 AI 루키</td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div></td>
+                    <td>2 <div class="bar-bg"><div class="bar-fill" style="width: 40%;"></div></div></td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div></td>
+                    <td>3 <div class="bar-bg"><div class="bar-fill" style="width: 60%;"></div></div></td>
+                    <td>비수도권 단기 심화</td>
+                </tr>
+                <tr>
+                    <td>엔트리</td>
+                    <td>4 <div class="bar-bg"><div class="bar-fill" style="width: 80%;"></div></div></td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div></td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div></td>
+                    <td>5 <div class="bar-bg"><div class="bar-fill" style="width: 100%;"></div></div></td>
+                    <td>온라인 대규모 접근</td>
+                </tr>
+            </tbody>
+        </table>
         
-        :root {
-            --lg-red: #A50034;
-            --dark-gray: #333333;
-            --light-gray: #f8f9fa;
-            --accent-blue: #0056b3;
-            --border-radius: 12px;
-        }
-
-        body {
-            font-family: 'Pretendard', sans-serif;
-            background-color: #f4f7f6;
-            margin: 0;
-            padding: 40px 20px;
-            color: var(--dark-gray);
-            line-height: 1.6;
-        }
-
-        .infographic-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: #ffffff;
-            border-radius: var(--border-radius);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            overflow: hidden;
-        }
-
-        /* Header */
-        .header {
-            background-color: var(--dark-gray);
-            color: #ffffff;
-            padding: 50px 40px;
-            text-align: center;
-            border-bottom: 5px solid var(--lg-red);
-        }
-
-        .header h1 {
-            margin: 0;
-            font-size: 2.2rem;
-            font-weight: 800;
-            letter-spacing: -1px;
-        }
-
-        .header p {
-            margin: 15px 0 0;
-            font-size: 1.1rem;
-            color: #cccccc;
-        }
-
-        /* 3C Analysis Grid */
-        .c3-section {
-            padding: 50px 40px;
-            background: #ffffff;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 40px;
-            color: var(--dark-gray);
-        }
-
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .card {
-            background: var(--light-gray);
-            padding: 30px;
-            border-radius: var(--border-radius);
-            border-top: 4px solid var(--dark-gray);
-            transition: transform 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card.company { border-color: var(--lg-red); }
-        .card.competitor { border-color: #555; }
-        .card.customer { border-color: #888; }
-
-        .card h3 {
-            font-size: 1.5rem;
-            margin-top: 0;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .card h3 span {
-            font-size: 0.9rem;
-            background: var(--dark-gray);
-            color: #fff;
-            padding: 4px 10px;
-            border-radius: 20px;
-        }
-
-        .card.company h3 span { background: var(--lg-red); }
-
-        .card ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .card ul li {
-            position: relative;
-            padding-left: 20px;
-            margin-bottom: 12px;
-            font-size: 0.95rem;
-        }
-
-        .card ul li::before {
-            content: '■';
-            position: absolute;
-            left: 0;
-            top: 2px;
-            font-size: 0.6rem;
-            color: var(--dark-gray);
-        }
-
-        .card.company ul li::before { color: var(--lg-red); }
-
-        /* Highlight Section: SNU & Silicon Valley */
-        .highlight-strategy {
-            margin: 0 40px 50px;
-            padding: 40px;
-            background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
-            border-radius: var(--border-radius);
-            color: #ffffff;
-            box-shadow: 0 15px 25px rgba(0,0,0,0.15);
-        }
-
-        .highlight-title {
-            text-align: center;
-            font-size: 1.6rem;
-            font-weight: 800;
-            margin-bottom: 35px;
-            color: #fff;
-        }
-
-        .strategy-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-        }
-
-        .strategy-box {
-            background: rgba(255,255,255,0.1);
-            padding: 25px;
-            border-radius: 8px;
-            border-left: 4px solid var(--accent-blue);
-            backdrop-filter: blur(5px);
-        }
-
-        .strategy-box h4 {
-            margin: 0 0 15px 0;
-            font-size: 1.3rem;
-            color: #66b2ff;
-        }
-
-        .strategy-box p {
-            margin: 0;
-            font-size: 0.95rem;
-            color: #e0e0e0;
-        }
-
-        .emphasis {
-            font-weight: bold;
-            color: #ffffff;
-        }
-
-        @media (max-width: 768px) {
-            .strategy-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-</head>
-<body>
-
-<div class="infographic-container">
-    <!-- Header -->
-    <div class="header">
-        <h1>LG디스커버리랩 3C 분석 및 포지셔닝</h1>
-        <p>Agentic AI 교육 선도 및 글로벌 공학 역량 강화 전략</p>
-    </div>
-
-    <!-- 3C Analysis -->
-    <div class="c3-section">
-        <h2 class="section-title">3C Core Analysis</h2>
-        <div class="grid-container">
-            
-            <!-- Company -->
-            <div class="card company">
-                <h3>Company <span>자사</span></h3>
-                <ul>
-                    <li><strong>차세대 AI 커리큘럼:</strong> 단순 LLM 활용을 넘어선 Agentic AI(Plan-Act 루프) 및 Physical AI 중심의 선도적 교육</li>
-                    <li><strong>공학적 접근:</strong> MCP(Model Context Protocol) 등 AI 시스템 간 통신 규칙을 중학생 눈높이로 변환하는 교육 노하우</li>
-                    <li><strong>인프라:</strong> 로봇팔(SO-ARM101), LeRobot 등을 활용한 실데이터 수집 및 하드웨어 제어 환경 구축</li>
-                </ul>
-            </div>
-
-            <!-- Competitor -->
-            <div class="card competitor">
-                <h3>Competitor <span>경쟁사/대체재</span></h3>
-                <ul>
-                    <li><strong>기존 교육의 한계:</strong> 대다수의 청소년 AI 교육이 단편적인 블록 코딩이나 챗봇 프롬프트 작성에 머무름</li>
-                    <li><strong>초점 차이:</strong> 시스템적 사고(System Thinking)와 공학적 커뮤니케이션을 다루는 심도 있는 프로그램 부재</li>
-                    <li><strong>기회 요소:</strong> 실물 하드웨어와 AI 에이전트를 결합한 복합적 경험 제공으로 확고한 우위 선점 가능</li>
-                </ul>
-            </div>
-
-            <!-- Customer -->
-            <div class="card customer">
-                <h3>Customer <span>고객 (중학교 2학년)</span></h3>
-                <ul>
-                    <li><strong>학습 특성:</strong> 추상적 개념보다 직관적 비유와 직접 참여하는 물리적 활동(Physical AI)에서 최고조의 몰입도 발휘</li>
-                    <li><strong>현재 상태:</strong> 코딩 사전 경험이 없으나, 100~110분의 짧은 시간 내에 성취감을 느낄 수 있는 활동 니즈</li>
-                    <li><strong>목표 역량:</strong> AI를 단순 도구가 아닌 '미래의 유능한 비서 및 파트너'로 인식하고 협업하는 방법 습득</li>
-                </ul>
-            </div>
+        <div style="font-size: 11px; color: #868e96; margin-top: 10px;">
+            * 정성 점수는 공개 운영모델을 일관된 루브릭으로 환산한 비교용 지표이며, 기관의 교육 품질 순위를 뜻하지 않습니다.<br>
+            * 포지셔닝 결론: LG는 공간 몰입과 무료 보편 접근에서 차별화에 성공했으나, '시설 우위'를 '도달·후속·성과 우위'로 확장하는 전략이 필요합니다.
         </div>
     </div>
-
-    <!-- Highlight Strategy -->
-    <div class="highlight-strategy">
-        <div class="highlight-title">핵심 성장 전략 : 글로벌 & 최고 수준의 검증망 구축</div>
-        <div class="strategy-grid">
-            
-            <!-- SNU Strategy -->
-            <div class="strategy-box">
-                <h4>서울대학교 (Seoul National University)</h4>
-                <p>
-                    <span class="emphasis">국내 최고 학술망과의 연계를 통한 교육 신뢰도 확보.</span><br><br>
-                    최신 Agentic AI 이론과 실증 데이터의 자문을 구하여 커리큘럼의 학술적 깊이를 보장합니다. 복잡한 시스템 아키텍처를 중학생 수준으로 정제하는 과정에서, 국내 최고 공학 연구진의 피드백을 반영하여 오류 없는 직관적 교육을 완성합니다.
-                </p>
-            </div>
-
-            <!-- Silicon Valley Strategy -->
-            <div class="strategy-box">
-                <h4>미국 실리콘밸리 (US Silicon Valley)</h4>
-                <p>
-                    <span class="emphasis">글로벌 개발 최전선의 공학적 커뮤니케이션 도입.</span><br><br>
-                    API, MCP 등 실제 실리콘밸리 현업에서 사용되는 프로토콜 개념을 교육에 차용합니다. 학생들이 마치 글로벌 테크 기업의 주니어 엔지니어가 된 것처럼 문제를 정의하고 해결하는 '선명하고 실무적인' 프로젝트 경험을 제공합니다.
-                </p>
-            </div>
-
-        </div>
-    </div>
-</div>
-
 </body>
 </html>
