@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LG디스커버리랩 3C 분석</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --paper: #FBF9F7;
+    --card: #FFFFFF;
+    --surface: #F4EFF1;
+    --ink: #2A2226;
+    --muted: #6E6068;
+    --line: #E6DDE1;
+    --line-strong: #D4C7CD;
+    --company: #A50034;
+    --company-soft: #F7E6EC;
+    --customer: #3D5A9E;
+    --customer-soft: #E8EDF7;
+    --competitor: #9A6A1B;
+    --competitor-soft: #F6EEDD;
+    --ok: #2E7D4F;
+    --ok-soft: #E3F0E8;
+    --warn: #9A6A1B;
+    --warn-soft: #F6EEDD;
+    --low: #6E6068;
+    --low-soft: #EFEAEC;
+    --kill: #A33131;
+    --kill-soft: #F6E4E4;
+    --baseline: #FBF3F5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #1C171A;
+      --card: #262024;
+      --surface: #2E272B;
+      --ink: #EDE6E9;
+      --muted: #A5979E;
+      --line: #3A3236;
+      --line-strong: #4C4248;
+      --company: #F0708F;
+      --company-soft: #3D2530;
+      --customer: #93ACE6;
+      --customer-soft: #263049;
+      --competitor: #D9A94C;
+      --competitor-soft: #3C3220;
+      --ok: #6FC894;
+      --ok-soft: #22362A;
+      --warn: #D9A94C;
+      --warn-soft: #3C3220;
+      --low: #A5979E;
+      --low-soft: #322B2F;
+      --kill: #E08585;
+      --kill-soft: #3E2727;
+      --baseline: #322229;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #1C171A;
+    --card: #262024;
+    --surface: #2E272B;
+    --ink: #EDE6E9;
+    --muted: #A5979E;
+    --line: #3A3236;
+    --line-strong: #4C4248;
+    --company: #F0708F;
+    --company-soft: #3D2530;
+    --customer: #93ACE6;
+    --customer-soft: #263049;
+    --competitor: #D9A94C;
+    --competitor-soft: #3C3220;
+    --ok: #6FC894;
+    --ok-soft: #22362A;
+    --warn: #D9A94C;
+    --warn-soft: #3C3220;
+    --low: #A5979E;
+    --low-soft: #322B2F;
+    --kill: #E08585;
+    --kill-soft: #3E2727;
+    --baseline: #322229;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    margin: 0;
+    padding: 0 24px 96px;
+    word-break: keep-all;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .wide { max-width: 1080px; margin-left: auto; margin-right: auto; }
+
+  h1, h2, h3 { font-family: "Hahmlet", "Noto Serif KR", serif; text-wrap: balance; line-height: 1.35; }
+  h1 { font-size: 2.35rem; font-weight: 700; margin: 0.4em 0 0.35em; letter-spacing: -0.01em; }
+  h2 { font-size: 1.55rem; font-weight: 700; margin: 0 0 0.7em; }
+  h3 { font-size: 1.13rem; font-weight: 600; margin: 2.2em 0 0.6em; }
+  p { margin: 0 0 1.05em; }
+  strong { font-weight: 700; }
+
+  .mono, .num { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+
+  /* ---------- header ---------- */
+  header { padding: 72px 0 8px; }
+  .eyebrow {
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); font-family: "IBM Plex Mono", monospace;
+  }
+  .lede { font-size: 1.06rem; color: var(--muted); max-width: 46em; margin-top: 0.2em; }
+  .statrow {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 8px;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 4px;
+    padding: 8px 14px; font-size: 0.82rem; color: var(--muted);
+  }
+  .stat b { display: block; font-family: "IBM Plex Mono", monospace; font-size: 1.05rem; color: var(--ink); font-weight: 500; }
+
+  /* ---------- section scaffolding ---------- */
+  section { margin-top: 72px; }
+  .sec-label {
+    display: inline-flex; align-items: baseline; gap: 10px;
+    font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; letter-spacing: 0.12em;
+    padding-bottom: 6px; margin-bottom: 14px; border-bottom: 2px solid var(--line-strong);
+  }
+  .c1 .sec-label { color: var(--company); border-color: var(--company); }
+  .c2 .sec-label { color: var(--customer); border-color: var(--customer); }
+  .c3 .sec-label { color: var(--competitor); border-color: var(--competitor); }
+
+  /* ---------- summary ---------- */
+  .summary {
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    padding: 28px 30px; margin-top: 40px;
+  }
+  .summary h2 { font-size: 1.15rem; margin-bottom: 0.8em; }
+  .sumgrid { display: grid; gap: 14px; margin-top: 18px; }
+  .sumitem { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: baseline; }
+  .sumkey {
+    font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; letter-spacing: 0.08em;
+    padding: 2px 8px; border-radius: 3px; justify-self: start; white-space: nowrap;
+  }
+  .sumkey.k1 { background: var(--company-soft); color: var(--company); }
+  .sumkey.k2 { background: var(--customer-soft); color: var(--customer); }
+  .sumkey.k3 { background: var(--competitor-soft); color: var(--competitor); }
+  .sumitem p { margin: 0; font-size: 0.95rem; }
+
+  /* ---------- callouts ---------- */
+  .note {
+    background: var(--surface); border-left: 3px solid var(--line-strong);
+    padding: 16px 20px; margin: 1.4em 0; font-size: 0.92rem; border-radius: 0 4px 4px 0;
+  }
+  .note.trap { border-left-color: var(--competitor); }
+  .note.fix  { border-left-color: var(--company); }
+  .note b.tag { display: block; font-size: 0.78rem; letter-spacing: 0.1em; font-family: "IBM Plex Mono", monospace; margin-bottom: 6px; color: var(--muted); }
+  .note p:last-child { margin-bottom: 0; }
+  .note ul { margin: 0.4em 0 0; padding-left: 1.2em; }
+  .note li { margin-bottom: 0.35em; }
+
+  /* ---------- tables ---------- */
+  .tblwrap { overflow-x: auto; margin: 1.4em 0; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.85rem; line-height: 1.55; }
+  th {
+    text-align: left; font-weight: 700; font-size: 0.76rem; letter-spacing: 0.05em;
+    color: var(--muted); background: var(--surface);
+    padding: 10px 14px; border-bottom: 1px solid var(--line-strong); white-space: nowrap;
+  }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td .src { display: block; margin-top: 4px; font-size: 0.74rem; color: var(--muted); }
+  tr.base td { background: var(--baseline); }
+  tr.base td:first-child { border-left: 3px solid var(--company); }
+  .pname { font-weight: 700; white-space: nowrap; }
+  .porg { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 400; margin-top: 2px; white-space: normal; }
+  table .num { font-size: 0.82rem; }
+
+  /* ---------- badges ---------- */
+  .badge {
+    display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 0.7rem;
+    padding: 1px 7px; border-radius: 3px; white-space: nowrap; vertical-align: middle;
+  }
+  .b-high { background: var(--ok-soft); color: var(--ok); }
+  .b-med  { background: var(--warn-soft); color: var(--warn); }
+  .b-low  { background: var(--low-soft); color: var(--low); }
+  .b-kill { background: var(--kill-soft); color: var(--kill); }
+
+  /* ---------- model landscape ---------- */
+  .models { display: grid; gap: 12px; margin: 1.4em 0; }
+  .model {
+    display: grid; grid-template-columns: 168px 1fr; gap: 16px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px 20px;
+  }
+  .model .mname { font-weight: 700; font-size: 0.92rem; }
+  .model .mname small { display: block; font-weight: 400; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+  .model .mbody { font-size: 0.9rem; color: var(--ink); }
+  .model .mbody p { margin: 0; }
+  .model.lg { border-color: var(--company); box-shadow: inset 3px 0 0 var(--company); }
+
+  /* ---------- strengths / weaknesses ---------- */
+  .swgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 1.4em 0; }
+  .swcol { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; }
+  .swcol h4 { margin: 0 0 10px; font-size: 0.8rem; letter-spacing: 0.1em; font-family: "IBM Plex Mono", monospace; }
+  .swcol.s h4 { color: var(--ok); } .swcol.w h4 { color: var(--kill); }
+  .swcol ul { margin: 0; padding-left: 1.15em; font-size: 0.9rem; }
+  .swcol li { margin-bottom: 0.55em; } .swcol li:last-child { margin-bottom: 0; }
+
+  /* ---------- refs ---------- */
+  sup.ref { font-size: 0.68rem; line-height: 0; }
+  sup.ref a { color: var(--muted); text-decoration: none; font-family: "IBM Plex Mono", monospace; }
+  sup.ref a:hover { color: var(--ink); }
+  .sources { font-size: 0.82rem; color: var(--muted); }
+  .sources ol { padding-left: 1.6em; margin: 0.5em 0 0; }
+  .sources li { margin-bottom: 0.3em; overflow-wrap: anywhere; }
+  .sources a { color: var(--muted); }
+  .sources a:hover { color: var(--ink); }
+  .srcgroup { font-weight: 700; color: var(--ink); margin: 1.2em 0 0.2em; font-size: 0.85rem; }
+
+  /* ---------- refuted list ---------- */
+  .killed { margin: 1em 0; padding: 0; list-style: none; }
+  .killed li {
+    border: 1px solid var(--line); border-left: 3px solid var(--kill); border-radius: 0 4px 4px 0;
+    background: var(--card); padding: 10px 16px; margin-bottom: 8px; font-size: 0.87rem;
+  }
+  .killed .vote { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--kill); margin-right: 8px; }
+
+  ul.tight { padding-left: 1.25em; } ul.tight li { margin-bottom: 0.5em; }
+
+  a { color: var(--customer); }
+  hr { border: none; border-top: 1px solid var(--line); margin: 56px 0; }
+  footer { margin-top: 72px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+
+  @media (max-width: 680px) {
+    .swgrid { grid-template-columns: 1fr; }
+    .model { grid-template-columns: 1fr; gap: 6px; }
+    .sumitem { grid-template-columns: 1fr; gap: 4px; }
+    h1 { font-size: 1.8rem; }
+    header { padding-top: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Deep Research · 검증 보고서 · 2026-08-18</div>
+  <h1>LG디스커버리랩 3C 분석</h1>
+  <p class="lede">청소년 인공지능 교육기관 LG디스커버리랩의 Company · Customer · Competitor 분석.
+  2단계 딥리서치 워크플로우(리서치 에이전트 156개)로 수집한 주장을 3표 관점분산 적대적 검증(사실 정확성 · 2026년 현행성 · 수치 귀속)에 통과한 것만 본문에 사용했다.</p>
+  <div class="statrow">
+    <div class="stat"><b class="num">156</b>리서치 에이전트</div>
+    <div class="stat"><b class="num">40</b>검증 대상 주장</div>
+    <div class="stat"><b class="num">31</b>확증 (2/3표 이상)</div>
+    <div class="stat"><b class="num">9</b>기각 (반증)</div>
+    <div class="stat"><b class="num">30+</b>인용 출처 (1차 우선)</div>
+  </div>
+</header>
+
+<div class="summary">
+  <h2>핵심 요약</h2>
+  <p>LG디스커버리랩은 <strong>LG연암문화재단(LG공익재단 계열 비영리 재단법인)이 운영하는 전액 무료 청소년 AI 교육기관</strong>으로,
+  부산(2021.10 개관, 1호)과 서울 마곡(2022.11 개관) 2개 상시 캠퍼스에서 연 3만 3천 명 이상에게 교육을 제공한다고 발표하고 있다(LG 발표 기준).
+  2026년 8월 기준 국내에서 <strong>"청소년 전용 · 상시 시설형 · 무료 · 대규모"라는 조합을 갖춘 프로그램은 사실상 유일</strong>하며,
+  경쟁자들은 모두 다른 축(이동형 · 파견형 · 캠프형 · 온라인 플랫폼형)에 서 있다.</p>
+  <div class="sumgrid">
+    <div class="sumitem"><span class="sumkey k1">C1 자사</span>
+      <p>'보편 체험(상설 5개 AI 영역 전시·교육) + 선발 심화(서울대 공동 LG AI 청소년 캠프, 기수당 100명)'의 2층 구조가 핵심 차별점. 약점은 서울·부산 한정 도달과 성과(수료·학습 깊이) 지표 비공개.</p></div>
+    <div class="sumitem"><span class="sumkey k2">C2 고객</span>
+      <p>유료 '컴퓨터' 사교육은 2025년 900억 원(전체의 0.33%)으로 전년 대비 36.6% 급감. 반면 정보교과 시수 2배 확대 등 공교육 수요는 구조적으로 확대 중이고 교사 공급 공백이 보고돼, 무료 공익형 프로그램의 포지션이 강화되는 국면.</p></div>
+    <div class="sumitem"><span class="sumkey k3">C3 경쟁</span>
+      <p>삼성은 청소년 전용 SW 브랜드(주니어 SW 아카데미)를 2023년 이후 사실상 중단 — 상시 시설형의 진입장벽을 방증. 규모 축 최대 경쟁자는 정부 SW미래채움(누적 58만 명대)이나 서울·부산 미커버로 지리적 상보 관계. 온라인은 네이버 엔트리가 선점.</p></div>
+  </div>
+</div>
+
+<!-- ================= C1 COMPANY ================= -->
+<section class="c1">
+  <div class="sec-label">C1 · COMPANY — 자사</div>
+  <h2>운영 주체와 물리적 기반</h2>
+
+  <p>운영 주체는 LG그룹 사업회사가 아니라 <strong>재단법인 LG연암문화재단</strong>이다. 재단 공식 페이지가
+  "LG 연암문화재단이 공익차원에서 운영하는 인공지능 교육기관"으로 명시하며, 비(非)LG 출처(잡코리아 기업정보: 비영리단체·교육재단)로도 교차 확인됐다<sup class="ref"><a href="#s1">1,9</a></sup>.
+  법인 구분의 문제일 뿐 LG로부터 독립된 기관이라는 뜻은 아니다 — 언론과 LG 보도자료는 통칭 "LG가 운영"으로 쓴다.</p>
+
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>캠퍼스</th><th>개관</th><th>위치</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="pname">부산 <span class="badge b-high">1호</span></td>
+          <td class="num">2021.10.05</td>
+          <td>부산진구 새싹로 165</td>
+          <td>신축이 아니라 2019.11 폐관한 구 LG사이언스홀 부산(LG화학 건물)을 전환한 시설<sup class="ref"><a href="#s2">2,5</a></sup></td>
+        </tr>
+        <tr>
+          <td class="pname">서울</td>
+          <td class="num">2022.11.12</td>
+          <td>강서구 마곡중앙로 136</td>
+          <td>마곡 <strong>LG아트센터 서울 건물</strong> 소재(마곡나루역 연결). 흔히 알려진 "LG사이언스파크 내부"는 부정확<sup class="ref"><a href="#s2">2,3</a></sup></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>공식 사이트의 오시는길·공지 지역 체계 모두 서울/부산 2곳 체계이며, 2026년 8월 기준 제3캠퍼스 신설이나 폐관 근거는 발견되지 않았다<sup class="ref"><a href="#s3">3</a></sup>.</p>
+
+  <h3>포지셔닝과 커리큘럼</h3>
+  <p>LG디스커버리랩은 스스로를 <strong>"국내 최초 청소년 인공지능 과학관"</strong>으로 규정한다 — 단, 이는 제3자 검증이 없는 자사 표현이다<sup class="ref"><a href="#s2">2</a></sup>.
+  커리큘럼은 LG의 AI 응용기술을 <strong>5개 영역 — 로봇지능 · 시각지능 · 언어지능 · 가상인간(프로그램 목록 표기는 'AI휴먼') · 데이터지능</strong> — 으로
+  나눈 상시 체험형 전시·교육 구조다. 2026년 현재 실제 개설 과정은 자율주행·SLAM(로봇), 스마트팩토리 양불판정(시각), 데이터 예측(데이터), AI휴먼과 초거대 AI(AI휴먼)의
+  4개 영역이 노출되어 있다(언어지능 미노출)<sup class="ref"><a href="#s4">4,5</a></sup>.</p>
+
+  <h3>규모와 가격</h3>
+  <p>전시·체험·교육 전 과정이 <strong>무료</strong>다. 규모는 <strong>연간 3만 3천 명 이상</strong>(LG 발표 기준, 2025~2026년 언론에 반복 인용)<sup class="ref"><a href="#s6">6,7,8</a></sup>.
+  2022년 개관 시점 발표는 "연 2만 명 이상"이었고, 부산 단독 누적 3만 2천 명 이상(2021~2025) · 서울부산 누적 8만 명(2025.4 보도)과 산술적으로 정합한다.</p>
+  <div class="note fix">
+    <b class="tag">수치 사용 시 주의</b>
+    <p>'연 3.3만 명'은 비감사 자사 발표치이며, 집계 단위가 정규 과정 수료가 아니라 <strong>체험·전시 방문과 '찾아가는 AI랩' 아웃리치를 포함</strong>하는 것으로 보인다.
+    "수료생 3.3만 명"으로 쓰면 오류다. 대상 표기는 언론('중·고교생')과 자사('청소년')가 혼재하므로 "청소년(중·고교생 중심)"이 안전하다.</p>
+  </div>
+
+  <h3>선발형 심화 트랙: LG AI 청소년 캠프</h3>
+  <p>상시 체험 시설 위에 <strong>LG AI 청소년 캠프</strong>(주최 LG디스커버리랩 · 교육 개발/운영 서울대학교 교육종합연구원)가 얹혀 있다.
+  기수당 <strong>100명 선발</strong>, 전 과정 무료(지방 거주 학생 교통비 지원 포함), 3기까지 기수제로 반복 운영됐다
+  (3기: 모집 2025.9.10~11.3, 서울대 2박 3일 과정 2026.2.5~7, 수료식 2026.5.9)<sup class="ref"><a href="#s10">10–14</a></sup>.
+  상위 인원은 미국 실리콘밸리 과정으로 이어지나, 최종 선발 인원은 출처 간 불일치(12명 vs 15명)로 이 보고서에서는 인용하지 않는다.
+  대상 학년은 기수별로 변동(1~2기 중학생 → 3기 초6~중2)이므로 "중학생 대상"으로 단정할 수 없다.</p>
+
+  <div class="swgrid">
+    <div class="swcol s"><h4>강점 (검증 기반)</h4>
+      <ul>
+        <li>대체재 없는 <strong>상시·상설 물리 자산</strong> — 5개 AI 영역 체험 전시를 갖춘 2개 캠퍼스는 국내에서 유형이 유일</li>
+        <li><strong>전액 무료 + 연 3.3만 명 수준의 처리량</strong>(LG 발표 기준) — 무료 공익형 중 최대급 상시 도달</li>
+        <li>체험(대중) → 선발 심화(서울대 공동 캠프) → 실리콘밸리로 이어지는 <strong>단계형 퍼널</strong></li>
+        <li>LG Aimers·LG AI대학원과 연결되는 그룹 차원 인재 파이프라인의 청소년 진입 단계<sup class="ref"><a href="#s7">7</a></sup></li>
+      </ul>
+    </div>
+    <div class="swcol w"><h4>약점 (검증 기반)</h4>
+      <ul>
+        <li>거점이 <strong>서울·부산 2개 대도시에 한정</strong> — 비수도권 접근성 축은 경쟁자군(카카오·SKT·SW미래채움)이 선점</li>
+        <li>3.3만 명의 상당 부분이 방문·체험 카운트로 추정되며 <strong>수료·학습 성과 지표가 비공개</strong></li>
+        <li>심화 트랙 병목 — 기수당 100명으로 보편 체험 대비 <span class="num">0.3%</span> 수준</li>
+        <li>모집 경쟁률·대기 규모 등 수요 강도 지표 비공개(검증 불가)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C2 CUSTOMER ================= -->
+<section class="c2">
+  <div class="sec-label">C2 · CUSTOMER — 고객·수요</div>
+  <h2>유료 시장은 주변부, 공교육 수요는 구조적 확대</h2>
+
+  <h3>유료 사교육 시장 — 축소 중인 니치</h3>
+  <p>교육부·국가데이터처 「2025년 초중고 사교육비 조사」(국가승인통계, 원문 PDF 표 직접 검산)<sup class="ref"><a href="#s15">15</a></sup> 기준:</p>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>지표</th><th>수치</th><th>해석</th></tr></thead>
+      <tbody>
+        <tr><td>'컴퓨터' 사교육비 총액 (2025)</td><td class="num">900억 원</td><td>전체 사교육비 27조 5,351억 원의 <span class="num">0.33%</span></td></tr>
+        <tr><td>전년 대비 증감</td><td class="num">−36.6%</td><td>1,420억 → 900억. 2년 연속 축소 국면</td></tr>
+        <tr><td>학교급 구성</td><td class="num">초 543 · 중 195 · 고 162억</td><td>초등 비중 60.3% — 전체 사교육의 초등 비중(44.2%)보다 뚜렷이 과대표집. 수요가 저연령 편중</td></tr>
+        <tr><td>참여 학생 1인당 월평균 지출</td><td class="num">13.1만 원</td><td>초 10.7 · 중 17.9 · 고 22.3만 원. 학원가 실보도 가격은 월 20~50만 원(연합뉴스 2022 보도 기준)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>일부 코딩교육이 '취미·교양'(6,945억 원) 항목에 분류됐을 가능성을 최대로 잡아도 전체의 2.85%로, <strong>"유료 SW·AI 교육은 주변부"라는 결론은 유지</strong>된다.
+  유료 시장이 급감하는 국면은 곧 <strong>무료 공익형 AI 교육의 상대적 존재감이 커지는 국면</strong>이다.</p>
+
+  <h3>정책 수요 — 관계부처 합동 목표와 시수 확대</h3>
+  <p>교육부 등 관계부처 합동 「디지털 인재양성 종합방안」(2022.8.22)은 2022~2026년 <strong>100만 명</strong>(초급 16만 · 중급 71만 · 고급 13만) 양성 목표를 제시했고,
+  초·중등 대응으로 <strong>정보교과 수업시수 2배 이상 편성</strong>(초 17→34시간, 중 34→68시간)을 명시해 2022 개정 교육과정으로 적용 중이다<sup class="ref"><a href="#s16">16,17</a></sup>.</p>
+  <div class="note">
+    <b class="tag">단서 3건</b>
+    <ul>
+      <li>100만 명은 <strong>공급측 정책 목표</strong>다. 실제 수요 전망은 73만 8천 명으로, 과잉공급 비판이 존재한다 — "수요 100만"으로 쓰면 오류.</li>
+      <li>시수 확대는 '학교 자율시간 등을 활용한 34/68시간 이상 편성' 기준으로, 편제표상 <strong>강제 증배가 아니다</strong>.</li>
+      <li>목표 기간이 2026년 종료되는 전 정부 방안이므로, 이후 정책 변동(AI 디지털교과서의 교육자료 격하 등)은 별도 확인이 필요하다.</li>
+    </ul>
+  </div>
+  <p>한편 "중학교 절반이 정보교사 0명, 교사 1명이 7~8개교 순회" 등 <strong>공교육 공급 공백</strong> 보도가 이어지고 있어,
+  시수는 늘고 교사·자료는 부족한 구조가 LG디스커버리랩 같은 외부 무료 프로그램의 수요를 뒷받침한다.</p>
+
+  <div class="note trap">
+    <b class="tag">미확인 수요 지표</b>
+    <p>LG디스커버리랩 일반 체험 프로그램의 예약 경쟁 상황, LG AI 청소년 캠프의 지원자 수 대비 경쟁률은 공개 자료로 확인되지 않았다.
+    Customer 축의 수요 강도를 정량화할 핵심 지표이나 이번 검증 범위에서 공백으로 남는다.</p>
+  </div>
+</section>
+
+<!-- ================= C3 COMPETITOR ================= -->
+<section class="c3">
+  <div class="sec-label">C3 · COMPETITOR — 경쟁</div>
+  <h2>경쟁자들은 모두 다른 축에 서 있다</h2>
+
+  <p>2026년 8월 기준, LG디스커버리랩의 <strong>"상시 시설형 + 무료 + 대규모 처리량"</strong> 조합에 정면 대응하는 대기업·공공 자산은 확인되지 않는다.
+  검증된 경쟁 지형을 운영 모델로 유형화하면 다섯 갈래다.</p>
+
+  <div class="models">
+    <div class="model lg">
+      <div class="mname">① 상시 시설형 <small>무료 영역에서 LG 단독</small></div>
+      <div class="mbody"><p><strong>LG디스커버리랩이 사실상 유일.</strong> 유료 영역에는 씨큐브코딩(코딩 지점 16개소)·코딩앤플레이(센터 67곳) 등 상시 학원망이 있으나 가격(유료)·성격(교과 학습)이 다르다.</p></div>
+    </div>
+    <div class="model">
+      <div class="mname">② 이동형 체험 <small>순회 · 단발</small></div>
+      <div class="mbody"><p><strong>KT AI Station</strong>(이동형 AI 체험관)이 유일한 오프라인 체험 대응. 2025년 청소년 1,797명(KT 발표 기준)으로 자릿수가 다르고, 순회형이라 재방문·심화 축적이 구조적으로 어렵다.</p></div>
+    </div>
+    <div class="model">
+      <div class="mname">③ 학교 파견형 <small>가장 붐비는 구간</small></div>
+      <div class="mbody"><p>SKT 행복AI코딩스쿨(장애·도서산간), KT 스마트ICT스쿨·IT서포터즈, 삼성 '갤럭시와 함께하는 AI 클래스' @스쿨, 정부 SW미래채움('찾아가는 교육' 비중 84% 수준)이 밀집.</p></div>
+    </div>
+    <div class="model">
+      <div class="mname">④ 단기 캠프·멘토링형 <small>선발 · 소규모</small></div>
+      <div class="mbody"><p>카카오 AI 루키 캠프(비수도권 전용 3박 4일 합숙, 기수당 100명), KT·서울시 랜선나눔캠퍼스(비수도권 중학생 190명 정원, 5주 온라인). LG 자신의 AI 청소년 캠프도 이 축에 속한다.</p></div>
+    </div>
+    <div class="model">
+      <div class="mname">⑤ 온라인 플랫폼형 <small>도달 최대 · 비대면</small></div>
+      <div class="mbody"><p><strong>네이버 커넥트재단 엔트리</strong> — 전액 무료, 초·중 교과서 채택, 누적 가입 400만·월 사용자 100만 명 이상(재단 2023.8 발표 기준). 도달은 압도적이나 대면 체험 자산이 없다.</p></div>
+    </div>
+  </div>
+</section>
+</div><!-- /wrap: wide table breakout follows -->
+
+<div class="wide">
+  <h3 style="max-width:760px;margin-left:auto;margin-right:auto;">경쟁 프로그램 프로필 (검증 완료분)</h3>
+  <div class="tblwrap">
+    <table>
+      <thead>
+        <tr><th>프로그램</th><th>대상</th><th>규모 (귀속 표기)</th><th>비용</th><th>운영 모델</th><th>2026 현행성</th><th>신뢰도</th></tr>
+      </thead>
+      <tbody>
+        <tr class="base">
+          <td class="pname">LG디스커버리랩<span class="porg">LG연암문화재단</span></td>
+          <td>청소년 (중·고 중심)</td>
+          <td class="num">연 3.3만 명+ <span class="src">LG 발표 · 방문/참여 포함</span></td>
+          <td>무료</td>
+          <td>상시 시설형 (서울·부산) + 선발 캠프</td>
+          <td>현행</td>
+          <td><span class="badge b-high">기준선</span></td>
+        </tr>
+        <tr>
+          <td class="pname">카카오 AI 루키 캠프<span class="porg">카카오</span></td>
+          <td>비수도권 중학생 (2기부터 고1까지)</td>
+          <td class="num">기수당 100명 · 연 2기 <span class="src">카카오 발표</span></td>
+          <td>무료 (숙식 포함)</td>
+          <td>3박 4일 합숙 캠프 (경기 용인 개최)</td>
+          <td>현행 (2026년 2기)</td>
+          <td><span class="badge b-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td class="pname">SKT 행복AI코딩스쿨<span class="porg">SK텔레콤 + 하나금융(2023~)</span></td>
+          <td>장애 청소년 · 도서산간 학생</td>
+          <td class="num">2019~2025 누적 507개교 · 10,218명 <span class="src">SKT 발표 · 학교 수는 연도별 누적 합산(중복 포함)</span></td>
+          <td>무료</td>
+          <td>학교 단위 파견형</td>
+          <td>현행</td>
+          <td><span class="badge b-med">MED</span></td>
+        </tr>
+        <tr>
+          <td class="pname">삼성 주니어 SW 아카데미<span class="porg">삼성전자 + JA코리아(운영)</span></td>
+          <td>초·중 학교 단위 (일부 고교)</td>
+          <td class="num">2021년 전국 400개교 <span class="src">삼성 발표</span></td>
+          <td>학교 교육기부형</td>
+          <td>학교 파견형 + 창작대회</td>
+          <td><strong>사실상 중단</strong> — 2023년 이후 운영 근거 없음, 공식 사이트 소멸 (종료 발표는 미확인)</td>
+          <td><span class="badge b-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td class="pname">삼성 갤럭시 AI 클래스<span class="porg">삼성전자</span></td>
+          <td>유치원생~고교생</td>
+          <td class="num">2025년 연 10만 명 목표 <span class="src">삼성 발표 · '제공 예정' 목표치, 실적 아님</span></td>
+          <td>무상 추정 (공식 명시 미확인)</td>
+          <td>@스쿨 파견 + 삼성스토어·디지털시티 체험</td>
+          <td>현행으로 보임 (2026.3·8 보도)</td>
+          <td><span class="badge b-med">MED</span></td>
+        </tr>
+        <tr>
+          <td class="pname">엔트리 (playentry.org)<span class="porg">네이버커넥트재단</span></td>
+          <td>초·중학생 중심, 전 연령 개방</td>
+          <td class="num">누적 가입 400만 · MAU 100만+ <span class="src">재단 2023.8 발표 · 최신치 미공개</span></td>
+          <td>무료</td>
+          <td>온라인 플랫폼 + 교과서 채택 채널</td>
+          <td>현행 (재단 활동 활발)</td>
+          <td><span class="badge b-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td class="pname">소프트웨어야 놀자<span class="porg">네이버커넥트재단</span></td>
+          <td>초·중·고 공교육 현장</td>
+          <td class="num">규모 수치 미공개 <span class="src">공식 표면 어디에도 없음 — 추정치 사용 금지</span></td>
+          <td>무상 캠페인</td>
+          <td>공교육 침투형 (콘텐츠 + 교사연구회)</td>
+          <td>등재상 현행이나 유지·축소 국면 (2026년 신규 사이클 미확인)</td>
+          <td><span class="badge b-med">MED</span></td>
+        </tr>
+        <tr>
+          <td class="pname">KT AI Station<span class="porg">KT + KT그룹희망나눔재단</span></td>
+          <td>전 국민 표방 (실제 회차는 중학교 다수)</td>
+          <td class="num">2025년 21개 지역 · 청소년 1,797명 <span class="src">KT 발표</span></td>
+          <td>미확인 (무상 추정)</td>
+          <td>이동형(순회) 체험관</td>
+          <td>현행 (2026.8 부산 중학교 4곳 순회 등) · ITU WSIS Prizes 2026 수상</td>
+          <td><span class="badge b-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td class="pname">랜선나눔캠퍼스<span class="porg">서울시 주최 · KT재단 운영</span></td>
+          <td>비수도권 중학생</td>
+          <td class="num">정원 190명 <span class="src">서울시 공고 · 계획치</span></td>
+          <td>무료 (기기 대여 지원)</td>
+          <td>5주 온라인 1:2 멘토링 (AI코딩·AICE)</td>
+          <td>2026년 운영 (7~8월)</td>
+          <td><span class="badge b-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td class="pname">SW미래채움<span class="porg">과기정통부 · NIPA · 13개 지자체</span></td>
+          <td>초·중·고 (정보소외지역 우선) + 성인 강사 양성</td>
+          <td class="num">2019~2023 누적 582,742명 <span class="src">한국정보과학진흥협회 게시 · 연인원/실인원 구분 미공개</span></td>
+          <td>무료</td>
+          <td>학교 파견('찾아가는 교육' 84%) + 지역센터 혼합</td>
+          <td>현행 (서울 제외 공모 · 2023 명단 기준 부산·대전·세종 미커버)</td>
+          <td><span class="badge b-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td class="pname">씨큐브코딩<span class="porg">㈜크레버스 (코스닥 096240)</span></td>
+          <td>초·중등 (입학시험 선발 등록형)</td>
+          <td class="num">코딩 지점 16개소 <span class="src">크레버스 공식 지점 데이터 2026.8 · 2024년 보도 20개 대비 축소</span></td>
+          <td><strong>유료</strong></td>
+          <td>상시 시설형 유료 학원 (학기제)</td>
+          <td>현행 (2026 가을학기 모집 중)</td>
+          <td><span class="badge b-high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td class="pname">코딩앤플레이<span class="porg">㈜코딩앤플레이 (가맹)</span></td>
+          <td>5~17세</td>
+          <td class="num">센터 67곳 · 지사 23곳 <span class="src">자사 게시 · '업계 1위'는 검증 없는 자사 주장</span></td>
+          <td><strong>유료</strong></td>
+          <td>프랜차이즈 학원 + 출강 + 온라인</td>
+          <td>사이트·LMS 가동 중이나 공개 활동 최신 증거는 2025년</td>
+          <td><span class="badge b-med">MED</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="note trap">
+    <b class="tag">규모 비교의 함정</b>
+    <p>위 수치는 전부 <strong>자사·주관기관 발표(비감사)</strong>이고 집계 단위가 제각각이다 —
+    LG 연 3.3만(연간 방문), SW미래채움 58.3만(5년 누적 교육 연인원), 엔트리 MAU 100만(온라인 월간), 삼성 10만(연간 '제공 예정' 목표),
+    KT 1,797명(연간 실적), 랜선나눔캠퍼스 190명(모집 정원). <strong>한 표에서 규모 우열을 가리는 서술은 왜곡</strong>이며,
+    반드시 집계 단위·귀속 주체·시점을 병기하고 형태 대비로 서술해야 한다. 기준선인 LG의 3.3만 명에도 같은 단서가 적용된다.</p>
+  </div>
+
+  <h3>지리적 상보성 — 경합보다 커버리지 분업</h3>
+  <p>경쟁자 다수가 <strong>비수도권·정보소외지역을 명시적 타깃</strong>으로 삼는다: 카카오(비수도권 전용), SKT(도서산간·장애),
+  랜선나눔캠퍼스(서울·인천·경기 제외), SW미래채움(서울 제외 공모, 2023년 명단 기준 부산·대전·세종 미커버).
+  즉 LG 캠퍼스 소재지인 서울·부산과 겹치는 무료 프로그램이 거의 없어 실질적으로는 <strong>분업 구도</strong>다.
+  뒤집어 말하면 LG의 도달은 수도권·부산권에 구조적으로 갇혀 있고, 비수도권 접근성 축은 경쟁자군이 선점한 상태다.</p>
+
+  <h3>선발형 심화 트랙 — 경쟁 압력이 가장 빠르게 오를 지점</h3>
+  <p>LG AI 청소년 캠프와 직접 겹치는 것은 상시 교육이 아니라 각 사의 선발형 트랙이다:
+  SW미래채움 고교 AI·SW 챌린지(2026년 363개 팀 · 1,089명 참가), 커넥트재단 로보틱스 컵 2026(고교생),
+  KT 디지털인재장학생, 삼성 솔브포투모로우(청소년 STEM, 글로벌 누적 330만 명 — 삼성 발표, 글로벌 누적 기준으로 직접 비교 불가).</p>
+
+  <h3>삼성 사례 — 경쟁자가 아니라 시장 공백의 증거</h3>
+  <p>삼성 주니어 SW 아카데미(2013~)는 마지막 모집이 2023년 2학기이며, 공식 사이트는 2023년 상태로 동결됐다가 현재 접속 불가,
+  현행 CSR 대표 포트폴리오 6종에서도 소멸했다(공식 종료 발표는 확인되지 않아 "사실상 중단"으로 표기)<sup class="ref"><a href="#s21">21–23</a></sup>.
+  삼성은 철수가 아니라 파견·매장형 '갤럭시와 함께하는 AI 클래스'로 브랜드를 교체했다.
+  <strong>국내 최대 제조사조차 청소년 전용 상시 AI 시설을 유지하지 않았다는 사실</strong>은, 부지·상설 전시 CAPEX·운영 인력이라는
+  LG디스커버리랩 모델의 진입장벽과 희소성을 뒷받침하는 근거로 읽힌다.
+  참고로 SSAFY는 미취업 청년 대상(청소년 아님), 삼성드림클래스는 영·수 중심 멘토링(SW 요소는 부분 포함)으로 각각 직접 경쟁이 아니다.</p>
+
+<hr>
+
+<!-- ================= SYNTHESIS ================= -->
+<section>
+  <h2>3C 종합 — 포지셔닝과 시사점</h2>
+  <p>검증된 범위에서 LG디스커버리랩의 <strong>방어 가능한 차별점</strong>은 세 가지로 압축된다:</p>
+  <ul class="tight">
+    <li><strong>① 대체재 없는 상시·상설 물리 자산</strong> — 5개 AI 영역 체험 전시를 갖춘 고정 캠퍼스는 무료 영역에서 유형 자체가 유일하며, 삼성의 이탈이 진입장벽을 방증한다.</li>
+    <li><strong>② 전액 무료 + 상시 대규모 처리량</strong> — 유료 사교육이 축소되고(2025년 −36.6%) 공교육 공급 공백이 지속되는 국면에서 구조적으로 유리한 포지션.</li>
+    <li><strong>③ 보편 체험 → 선발 심화의 단계형 퍼널</strong> — 서울대 공동 캠프와 그룹 인재 파이프라인(LG Aimers·AI대학원)으로 이어지는 설계는 경쟁 프로그램에 없는 종적 구조.</li>
+  </ul>
+  <p><strong>취약한 축</strong>은 (a) 지리적 도달(서울·부산 2곳 — 비수도권은 카카오·SKT·SW미래채움이 선점),
+  (b) 온라인·공교육 침투(엔트리·SW미래채움이 선점), (c) 성과 지표의 비공개(방문 수 외 수료·학습 성과 부재),
+  (d) 심화 트랙 병목(기수당 100명)이다.
+  지리·온라인 축은 상시 캠퍼스 증설보다 <strong>'찾아가는 AI랩' 파견 확대 · 온라인 채널 보완 · 교육청 협업</strong>으로 메우는 편이
+  경쟁 지형(파견형 구간의 밀집)과 정합적이다. 선발형 트랙 구간은 경쟁 압력이 가장 빠르게 오르는 지점이므로,
+  캠프 정원·기수 확대 또는 수료생 커뮤니티 자산화가 차별점 유지의 관건이 된다.</p>
+</section>
+
+<!-- ================= VERIFICATION ================= -->
+<section>
+  <h2>검증 노트</h2>
+  <p>이 보고서는 2단계 워크플로우로 작성됐다. 1차(에이전트 105개): 5개 검색 각도 → 23개 출처 → 114개 주장 추출 → 상위 25개를 3표 적대적 검증(16 확증 · 9 기각).
+  2차(에이전트 51개): 미확증 경쟁자 5개 군을 1차 출처 중심으로 재조사 → 15개 주장 전건을 사실 정확성·현행성·수치 귀속의 3개 관점으로 각각 검증(15 확증, 정정 다수 반영).
+  모든 규모 수치는 발표 주체를 귀속 표기했고, 자사 최상급 표현("국내 최초", "업계 1위")은 사실 서술로 전환하지 않았다.</p>
+
+  <h3>반증되어 기각된 주장 (본 보고서 사용 금지)</h3>
+  <ul class="killed">
+    <li><span class="vote">0-3</span>"2024년 4월 기준 누적 방문객 47,424명" — 출처 확인 실패</li>
+    <li><span class="vote">0-3</span>"커리큘럼은 4개 지능 영역 구조" — 공식 구분은 5개 영역(현재 개설은 4개 노출)</li>
+    <li><span class="vote">1-2</span>"서울·부산 두 캠퍼스가 동일 커리큘럼을 병행 운영" — 근거 불충분</li>
+    <li><span class="vote">0-3</span>"LG AI 청소년 캠프는 3단계 커리큘럼(서울대 합숙 + 토요 온라인 + 미국)" — 구성 서술 불일치</li>
+    <li><span class="vote">0-3</span>"교육 대상은 영재·선발형이 아닌 보편 교육 표방" — 원출처가 해당 서술을 지지하지 않음</li>
+    <li><span class="vote">1-2</span>"컴퓨터 사교육 참여율 1.1%(초 1.8 &gt; 중 0.7 &gt; 고 0.5)" — 통계 표 대조 실패</li>
+    <li><span class="vote">1-2</span>"소득분위별 컴퓨터 사교육 참여율 3.7배 격차" — 통계 표 대조 실패</li>
+    <li><span class="vote">0-3</span>"네이버 '소프트웨어야 놀자@세종'은 지자체 공동 기획 지역 협력형" — 출처 불일치 (2차 리서치로 대체)</li>
+    <li><span class="vote">0-3</span>"엔트리는 '국내 최대 AI/SW 교육 플랫폼'" — 1차 출처에 근거 없음, 자사 표현도 아님 (2차 리서치로 정정)</li>
+  </ul>
+
+  <h3>남은 공백 (후속 확인 필요)</h3>
+  <ul class="tight" style="font-size:0.92rem;">
+    <li>LG '연 3.3만 명'의 집계 내역(방문/수료/아웃리치 구분)과 공식 누적 수료 통계 — 미공개</li>
+    <li>LG AI 청소년 캠프 경쟁률, 일반 체험 프로그램 예약 경쟁 상황 — 수요 강도 정량화 지표 부재</li>
+    <li>삼성 '갤럭시 AI 클래스'는 정정 과정에서 확인된 정보로, 독립 3표 검증을 거치지 않음 — 규모·무상 여부 1차 출처 재확인 필요</li>
+    <li>SW미래채움 2026년 13개 지역 정확한 명단과 2024~2025 실적 원문(과기정통부 사이트 접근 실패)</li>
+    <li>엔트리 2025~2026년 최신 이용자 수(공식 최신치는 2023.8 발표), MAU 정체 가능성</li>
+    <li>씨큐브코딩·코딩앤플레이 공식 수강료표, 에이럭스·엘리스·웅진씽크빅 등 기타 사설 사업자 프로필</li>
+    <li>정책 시의성 — 디지털 인재양성 종합방안의 2026년 목표 기간 종료 후 후속 정책, AI 디지털교과서 변동</li>
+  </ul>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section class="sources">
+  <h2 style="color:var(--ink);">출처</h2>
+  <p class="srcgroup">Company — 공식·1차</p>
+  <ol>
+    <li id="s1"><a href="https://foundation.lg.or.kr/program/lg-discovery-lab/">LG연암문화재단 — LG디스커버리랩 프로그램 소개</a></li>
+    <li id="s2"><a href="https://www.lgdlab.or.kr/introductions/global">LG디스커버리랩 공식 — 소개</a></li>
+    <li id="s3"><a href="https://www.lgdlab.or.kr/information/directions">LG디스커버리랩 공식 — 오시는길</a></li>
+    <li id="s4"><a href="https://www.lgdlab.or.kr/program-all">LG디스커버리랩 공식 — 프로그램 목록</a></li>
+    <li id="s5"><a href="https://www.lg.co.kr/media/release/25546">LG 보도자료 — LG디스커버리랩 서울 개관 (2022.11)</a></li>
+  </ol>
+  <p class="srcgroup">Company — 보도·교차확인</p>
+  <ol start="6">
+    <li id="s6"><a href="https://www.sedaily.com/article/20072925">서울경제 (2026.7.28) — 연 3.3만 명 무료 AI 교육</a></li>
+    <li id="s7"><a href="https://www.sedaily.com/article/20073707">서울경제 (2026.7.30) — LG 인재 파이프라인</a></li>
+    <li id="s8"><a href="https://biz.heraldcorp.com/article/10735736">헤럴드경제 (2025.2.14)</a></li>
+    <li id="s9"><a href="https://www.jobkorea.co.kr/recruit/co_read/c/thorang3">잡코리아 기업정보 — 재단법인 연암문화재단(비영리)</a></li>
+  </ol>
+  <p class="srcgroup">LG AI 청소년 캠프</p>
+  <ol start="10">
+    <li id="s10"><a href="https://lgaiyouthcamp.or.kr/">LG AI 청소년 캠프 공식</a></li>
+    <li id="s11"><a href="https://lgaiyouthcamp.or.kr/introduction/guideline">캠프 모집 요강</a></li>
+    <li id="s12"><a href="https://www.lgdlab.or.kr/information/notices/1321">LG디스커버리랩 공지 — 3기 모집 (2025.9)</a></li>
+    <li id="s13"><a href="https://www.lg.co.kr/media/release/28175">LG 보도자료 — AI 청소년 캠프</a></li>
+    <li id="s14"><a href="https://www.aitimes.com/news/articleView.html?idxno=155093">AI타임스 — 캠프 보도</a></li>
+  </ol>
+  <p class="srcgroup">Customer — 통계·정책</p>
+  <ol start="15">
+    <li id="s15"><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156748555">교육부·국가데이터처 — 2025년 초중고 사교육비 조사 결과 (2026.3.12)</a></li>
+    <li id="s16"><a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&amp;lev=0&amp;statusYN=W&amp;s=moe&amp;m=020402&amp;opType=N&amp;boardSeq=92346">관계부처 합동 — 디지털 인재양성 종합방안 (2022.8.22)</a></li>
+    <li id="s17"><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156521928">정책브리핑 — 정보교과 시수 확대</a></li>
+  </ol>
+  <p class="srcgroup">Competitor — 기업</p>
+  <ol start="18">
+    <li id="s18"><a href="https://www.kakaocorp.com/page/detail/11823">카카오 뉴스룸 — AI 루키 캠프 (2025.12)</a></li>
+    <li id="s19"><a href="https://www.etnews.com/20260512000087">전자신문 (2026.5.12) — AI 루키 캠프 2기</a></li>
+    <li id="s20"><a href="https://news.sktelecom.com/225886">SKT 뉴스룸 (2026.6.4) — 행복AI코딩스쿨</a></li>
+    <li id="s21"><a href="https://csr.samsung.com/ko/">삼성전자 CSR — 현행 프로그램 목록</a></li>
+    <li id="s22"><a href="https://www.thepublic.kr/news/articleView.html?idxno=287896">더퍼블릭 (2025.12.18) — SSAFY 13기 (주니어SW아카데미 연혁 언급)</a></li>
+    <li id="s23"><a href="https://www.ddaily.co.kr/page/view/2026063008193411995">디지털데일리 (2026.6.30) — SSAFY 14기</a></li>
+    <li id="s24"><a href="https://playentry.org/about">엔트리 공식 — 소개</a> · <a href="https://connect.or.kr/services">커넥트재단 서비스 목록</a></li>
+    <li id="s25"><a href="https://www.playsw.or.kr/">소프트웨어야 놀자 공식</a></li>
+    <li id="s26"><a href="https://ktaistation.com/">KT AI Station 공식</a></li>
+    <li id="s27"><a href="https://www.ktgf.or.kr/">KT그룹희망나눔재단 — 주요사업</a></li>
+    <li id="s28"><a href="https://www.seoul.go.kr/news/news_notice.do?nttNo=458620">서울시 공고 — 랜선나눔캠퍼스 (2026)</a></li>
+  </ol>
+  <p class="srcgroup">Competitor — 공공·사설</p>
+  <ol start="29">
+    <li id="s29"><a href="https://www.nipa.kr/home/2-2/12342">NIPA — SW미래채움 (정보소외지역 SW교육지원)</a></li>
+    <li id="s30"><a href="https://www.kise.or.kr/digital/sw-future">한국정보과학진흥협회 — SW미래채움 누적 실적</a></li>
+    <li id="s31"><a href="https://www.etnews.com/20260804000337">전자신문 (2026.8.4) — SW미래채움 13개 지자체</a></li>
+    <li id="s32"><a href="https://www.creverse.com/brand/coding">크레버스 — 씨큐브코딩 (공식 지점 데이터 포함)</a></li>
+    <li id="s33"><a href="https://www.codingnplay.co.kr/">코딩앤플레이 공식</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>LG디스커버리랩 3C 분석 · 딥리서치 검증 보고서 · 조사 시점 2026-08-18 기준.<br>
+  모든 규모 수치는 발표 주체 귀속 표기를 따르며, 비감사 자사 발표치는 제3자 검증 수치와 구분해 읽어야 한다.
+  기각된 주장 9건은 본문에 사용하지 않았다.</p>
+</footer>
+</div>
+
+</body>
+</html>
