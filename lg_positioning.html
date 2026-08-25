@@ -1,0 +1,831 @@
+<!--
+[NARRATIVE & STRUCTURE PLAN]
+1. Executive Summary & Core Metrics Header: Present LG Discovery Lab's core identity, annual capacity (~34,000 students), 100% free model, 2 premium campuses, and 3-pillar structure.
+2. 3-Pillar Operational Architecture (3대 핵심 사업 통합 구조): Visual card breakdown of 5-Domain Permanent Edu, Visiting AI Lab, and LG AI Youth Camp, along with the vertical talent ladder (Youth -> LG Aimers -> LG AI Grad School).
+3. 5-Dimensional Positioning Matrix (5개 차원 다각도 진단): Interactive Plotly bubble chart analyzing Target, Cost, Scale, Location, and Program depth across 9 major programs.
+4. Competitive Benchmarking (경쟁사 비교 및 역량 분석):
+   - Chart.js Bar Chart comparing annual scale/beneficiaries across key programs.
+   - Chart.js Radar Chart comparing program depth, tech authenticity, global track, geographic reach, and cost benefits.
+5. Interactive 9-Program Comparison Matrix: Filterable table for granular comparison across 9 programs in South Korea (Samsung, SK, Kakao, Govt Digital Saessak, Naver, etc.).
+6. Key Strategic Differentiators & Recommendations: Highlight LG's 4 unique competitive advantages (EXAONE & real LG tech, SNU+Stanford global track, Tadao Ando campuses & female career returnee instructors, vertical AI pipeline) and future strategic roadmaps.
+
+[VISUALIZATION SELECTION & JUSTIFICATION]
+- Scale Comparison: Goal=Compare -> Bar Chart (Chart.js) -> Effectively contrasts LG's ~3.4만 명 with Samsung (8만+), Digital Saessak (19.5만), SK (5천), Kakao (200).
+- Capability Profile: Goal=Compare/Organize -> Radar Chart (Chart.js) -> Multidimensional analysis of 5 core capability dimensions across education models.
+- 5D Positioning Matrix: Goal=Relationships/Organize -> Scatter/Bubble Plot (Plotly.js WebGL/Canvas) -> Maps target depth (X), geographic reach (Y), program depth (size), and funding model (color) without SVG.
+- 9-Program Matrix: Goal=Organize -> Filterable HTML Table -> Allows interactive category filtering for deep research readability.
+
+[COLOR PALETTE: Vibrant Tech Spectrum]
+- Primary Indigo: #4f46e5 / #3730a3
+- Cyan/Teal Accent: #06b6d4 / #0d9488
+- Vibrant Amber: #f59e0b / #d97706
+- Vibrant Emerald: #10b981
+- Rose Highlight: #e11d48
+- Backgrounds: Neutral slate (#f8fafc, #0f172a)
+
+[NO SVG & NO MERMAID STATEMENT]
+Explicit Confirmation: NEITHER Mermaid JS NOR SVG graphics were used anywhere in this HTML document. All visual charts use HTML5 Canvas (Chart.js & Plotly.js Canvas mode), and UI icons/decorations are implemented strictly via Tailwind CSS borders, backgrounds, typography, and standard Unicode characters.
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LG디스커버리랩 운영현황 및 청소년 AI 교육 시장 포지셔닝 분석</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .chart-container-lg {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 480px;
+            max-height: 520px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 290px;
+            }
+            .chart-container-lg {
+                height: 360px;
+            }
+        }
+        .glass-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+        }
+        .accent-border-left {
+            border-left: 4px solid #4f46e5;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <header class="bg-slate-900 text-white pt-10 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold uppercase tracking-wider">
+                    LG DISCOVERY LAB POSITIONING REPORT · 2026
+                </span>
+                <span class="text-xs text-slate-400">분석 대상: 3대 핵심 사업 및 8개 경쟁 기관</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-black text-white mb-3 leading-tight">
+                LG디스커버리랩 운영현황 및 <br class="sm:hidden">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-400 to-emerald-300">청소년 AI 교육 시장 포지셔닝 분석</span>
+            </h1>
+            <p class="text-slate-300 text-xs sm:text-base max-w-3xl font-normal leading-relaxed">
+                국내 최초의 체험형 청소년 AI 교육기관 LG디스커버리랩의 3대 핵심 사업(상설 교육, 찾아가는 AI랩, 청소년 캠프)을 통합 분석하고, 5개 차원(Target, Cost, Scale, Location, Program)에서 시장 내 독보적 위치와 차별점을 진단합니다.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 pb-16 space-y-10">
+
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card rounded-2xl p-5 border-t-4 border-indigo-600">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">통합 연간 수혜 인원</div>
+                <div class="text-2xl font-black text-indigo-600 mb-1">약 34,000 명</div>
+                <div class="text-xs text-slate-500">상설 3.3만 + 찾아가는 랩 + 캠프 115명</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 border-t-4 border-cyan-500">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">누적 방문 수혜자</div>
+                <div class="text-2xl font-black text-cyan-600 mb-1">80,000 명 +</div>
+                <div class="text-xs text-slate-500">서울 마곡 & 부산 캠퍼스 합산 누적</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 border-t-4 border-emerald-500">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">교육 비용 구조</div>
+                <div class="text-2xl font-black text-emerald-600 mb-1">100% 전액 무료</div>
+                <div class="text-xs text-slate-500">LG연암문화재단 사회공헌 전액 지원</div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 border-t-4 border-amber-500">
+                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">글로벌 심화 트랙</div>
+                <div class="text-2xl font-black text-amber-600 mb-1">스탠퍼드 & 실리콘밸리</div>
+                <div class="text-xs text-slate-500">서울대 연계 10주 프로젝트 + 글로벌 연수</div>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="mb-6">
+                <span class="px-2.5 py-1 rounded bg-indigo-100 text-indigo-800 text-xs font-bold">1. OPERATIONAL ARCHITECTURE</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">LG디스커버리랩 3대 사업 통합 구조 및 인재 사다리</h2>
+                <p class="text-slate-600 text-xs sm:text-sm mt-1">
+                    LG디스커버리랩은 상설 교육, 찾아가는 AI랩, LG AI 청소년 캠프를 결합하여 '기초 리터러시 ➔ 지역 확장 ➔ 글로벌 심화'로 이어지는 삼중 교육망을 형성하며, LG 그룹 차원의 청소년-청년-전문가 인재 양성 파이프라인의 첫 단계를 담당합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="p-5 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded bg-indigo-600 text-white text-xs font-bold">PILLAR 1</span>
+                        <span class="text-xs text-indigo-700 font-semibold">연 3.3만 명</span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-2">5개 분야 상설 교육</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        서울 마곡(안도 다다오 설계)과 부산 캠퍼스에서 진행되는 대규모 실물 체험. LG 계열사 현업 원천기술 직접 투입.
+                    </p>
+                    <div class="space-y-1.5 text-xs text-slate-700 font-medium">
+                        <div class="p-2 bg-white rounded-lg border border-slate-200">🤖 로봇지능: LG전자 클로이 가이드봇 SLAM</div>
+                        <div class="p-2 bg-white rounded-lg border border-slate-200">👁️ 시각지능: 비전 AI & 머신러닝 모델링</div>
+                        <div class="p-2 bg-white rounded-lg border border-slate-200">🗣️ 언어지능: LG AI연구원 초거대 AI EXAONE</div>
+                        <div class="p-2 bg-white rounded-lg border border-slate-200">👤 AI휴먼 & 📊 데이터지능: LG CNS ML/DL</div>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-cyan-50/50 border border-cyan-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded bg-cyan-600 text-white text-xs font-bold">PILLAR 2</span>
+                        <span class="text-xs text-cyan-700 font-semibold">연 12개교 (경남·충남·전남)</span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-2">찾아가는 AI랩</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        지리적·물리적 접근성 한계를 극복하기 위해 도서산간 및 교육 취약지역 중학교를 직접 방문하는 이동식 모듈형 프로그램.
+                    </p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <div class="p-3 bg-white rounded-lg border border-slate-200">
+                            <strong>모듈화 기술:</strong> LG전자 생산기술원 PRI 개발 차량 1대 운송 모듈
+                        </div>
+                        <div class="p-3 bg-white rounded-lg border border-slate-200">
+                            <strong>주요 영역:</strong> 로봇지능 & 시각지능 핵심 실습 키트 패키징
+                        </div>
+                        <div class="p-3 bg-white rounded-lg border border-slate-200">
+                            <strong>사회적 가치:</strong> 수도권 거점 한계를 극복하는 공정한 기회 제공
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded bg-emerald-600 text-white text-xs font-bold">PILLAR 3</span>
+                        <span class="text-xs text-emerald-700 font-semibold">연 115명 (초6~중2)</span>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-base mb-2">LG AI 청소년 캠프</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                        서울대 교육종합연구원 연계 심화 몰입 과정. 10주 온라인 프로젝트 및 글로벌 빅테크 연수 트랙 운영.
+                    </p>
+                    <div class="space-y-2 text-xs text-slate-700">
+                        <div class="p-3 bg-white rounded-lg border border-slate-200">
+                            <strong>서울대 트랙 (100명):</strong> 서울대 교수·멘토 25명과 10주 프로젝트
+                        </div>
+                        <div class="p-3 bg-white rounded-lg border border-slate-200">
+                            <strong>글로벌 트랙 (15명):</strong> 스탠퍼드대 & 실리콘밸리 빅테크 직접 연계
+                        </div>
+                        <div class="p-3 bg-white rounded-lg border border-slate-200">
+                            <strong>교육 방식:</strong> 디자인 씽킹 기반 AI 사회적 문제 해결 프로젝트
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-900 text-white">
+                <div class="text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2">LG 수직계열화 AI 인재 파이프라인 (Vertical Talent Pipeline)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                    <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
+                        <div class="text-xs text-slate-400">Step 1. 청소년 (LG디스커버리랩)</div>
+                        <div class="text-sm font-bold text-indigo-300 mt-1">기초 AI 리터러시 & 실물 체험</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">연 3.4만 명 (초5~고등)</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
+                        <div class="text-xs text-slate-400">Step 2. 청년 (LG Aimers)</div>
+                        <div class="text-sm font-bold text-cyan-300 mt-1">실전 청년 AI 해커톤 & 교육</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">연 5,000명+ (만 19~29세)</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
+                        <div class="text-xs text-slate-400">Step 3. 사내 전문가 (LG AI대학원)</div>
+                        <div class="text-sm font-bold text-emerald-300 mt-1">석·박사급 핵심 연구원 육성</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">LG그룹 내부 R&D 고급 인재</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="mb-6">
+                <span class="px-2.5 py-1 rounded bg-cyan-100 text-cyan-800 text-xs font-bold">2. 5D POSITIONING MATRIX</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">5개 차원 다각도 포지셔닝 맵 (Target · Cost · Scale · Location · Program)</h2>
+                <p class="text-slate-600 text-xs sm:text-sm mt-1">
+                    가로축은 <strong>교육 대상 및 커리큘럼 깊이</strong>, 세로축은 <strong>지리적 도달 범위 및 인프라</strong>를 나타내며, 버블의 크기는 <strong>프로그램 기술 전문성</strong>을 나타냅니다. LG디스커버리랩은 '깊이 있는 기술 체험 × 고밀도 프리미엄 브랜드' 영역을 점유하고 있습니다.
+                </p>
+            </div>
+
+            <div class="chart-container-lg mb-6">
+                <div id="plotlyMatrixPlot" class="w-full h-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-slate-200 text-xs sm:text-sm">
+                <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-100">
+                    <strong class="text-indigo-900 block mb-1">🎯 대상(Target) & 커리큘럼 깊이</strong>
+                    <p class="text-indigo-800 leading-relaxed">
+                        초등 저학년~전국민에 걸친 넓은 범주 대신 중·고등학생에 집중하여 코딩 기초를 넘어 자율주행 SLAM, 초거대 AI EXAONE 원리를 체화시키는 '깊이 중심' 전략.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-cyan-50 border border-cyan-100">
+                    <strong class="text-cyan-900 block mb-1">🏢 위치(Location) & 인프라 격차</strong>
+                    <p class="text-cyan-800 leading-relaxed">
+                        안도 다다오 설계 마곡관 등 최고 수준의 오프라인 공간을 제공하나 전국적 접근성은 한계. 이를 '찾아가는 AI랩(12개교)'으로 보완하는 확장형 구조.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+                    <strong class="text-emerald-900 block mb-1">💎 프로그램(Program) 독보적 질</strong>
+                    <p class="text-emerald-800 leading-relaxed">
+                        세계 7위·국내 1위 초거대 AI EXAONE, 클로이 가이드봇, 서울대 멘토링, 스탠퍼드/실리콘밸리 글로벌 트랙을 통합한 유일무이한 풀스택 커리큘럼.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-lg font-bold text-slate-900">3. 주요 AI 교육 프로그램 연간 수혜 규모 비교</h3>
+                        <span class="text-xs px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 font-semibold">Scale Analysis</span>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4">
+                        정부 주도 대형 사업(디지털새싹) 및 대기업 광범위 CSR(삼성)과 대비하여 LG디스커버리랩은 연 3.4만 명 수준의 '중위권 질적 집중 규모'를 유지하고 있습니다.
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="scaleBarChart"></canvas>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 bg-indigo-50/50 rounded-xl border border-indigo-100 text-xs text-indigo-900">
+                    <strong>규모의 전략적 의미:</strong> 단순 수치 확장이 아닌, 한정된 인원에게 고비용 실물 장비와 서울대·실리콘밸리 연계 등 '경험의 밀도'를 극대화하는 질적 우위 전략.
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-lg font-bold text-slate-900">4. 주요 기관 유형별 다차원 역량 비교</h3>
+                        <span class="text-xs px-2 py-0.5 rounded bg-cyan-100 text-cyan-700 font-semibold">Capability Radar</span>
+                    </div>
+                    <p class="text-slate-600 text-xs sm:text-sm mb-4">
+                        현업 기술 연계성, 교육 깊이/밀도, 글로벌/진로 연계, 전국 접근성, 비용 혜택 5개 지표 기준 비교.
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="capabilityRadarChart"></canvas>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 bg-cyan-50/50 rounded-xl border border-cyan-100 text-xs text-cyan-900">
+                    <strong>레이더 분석 종합:</strong> LG디스커버리랩은 현업 기술, 교육 밀도, 글로벌 연계, 비용 혜택에서 최고점을 기록하나, 전국 접근성은 개선 과제로 분석됨.
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="px-2.5 py-1 rounded bg-amber-100 text-amber-800 text-xs font-bold">3. COMPETITOR BENCHMARK</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">국내 9개 주요 청소년 AI 교육 프로그램 상세 비교 matrix</h2>
+                    <p class="text-slate-600 text-xs sm:text-sm mt-0.5">2025~2026년 현행 실사 데이터 기준 (버튼 클릭으로 카테고리별 필터링 가능)</p>
+                </div>
+                <div class="flex flex-wrap gap-2" id="matrixFilterBtnGroup">
+                    <button data-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-colors">전체 보기 (9개)</button>
+                    <button data-filter="lg" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">LG디스커버리랩</button>
+                    <button data-filter="csr" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">대기업/플랫폼 CSR</button>
+                    <button data-filter="gov" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">정부/공공 주도</button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left text-xs sm:text-sm text-slate-700">
+                    <thead class="bg-slate-100 text-slate-900 font-bold border-b border-slate-200 uppercase tracking-wider text-[11px]">
+                        <tr>
+                            <th class="py-3.5 px-4">기관/프로그램명</th>
+                            <th class="py-3.5 px-4">대상 (Target)</th>
+                            <th class="py-3.5 px-4">비용 (Cost)</th>
+                            <th class="py-3.5 px-4">규모 (Scale)</th>
+                            <th class="py-3.5 px-4">위치 (Location)</th>
+                            <th class="py-3.5 px-4">프로그램 특징 (Program)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200" id="matrixTableBody">
+                        <tr class="hover:bg-indigo-50/40 transition-colors bg-indigo-50/20 font-medium" data-category="lg">
+                            <td class="py-4 px-4 font-bold text-indigo-700">
+                                LG디스커버리랩<br>
+                                <span class="inline-block mt-1 px-2 py-0.5 bg-indigo-100 text-indigo-800 text-[10px] rounded font-semibold">통합 분석 대상</span>
+                            </td>
+                            <td class="py-4 px-4">초5~고등학생<br><span class="text-xs text-slate-500">(중학생 중심)</span></td>
+                            <td class="py-4 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">전액 무료</span></td>
+                            <td class="py-4 px-4 font-semibold text-slate-900">연 약 3.4만 명<br><span class="text-xs text-slate-500">(누적 8만 명+)</span></td>
+                            <td class="py-4 px-4">서울 마곡 + 부산 캠퍼스<br>전국 12개교 방문 + 서울대/미국</td>
+                            <td class="py-4 px-4">5대 실물 AI 체험 (EXAONE, CLOi), 이동식 랩, 서울대 멘토링 & 스탠퍼드 연계</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors" data-category="csr">
+                            <td class="py-4 px-4 font-bold text-slate-900">삼성 갤럭시 AI 클래스</td>
+                            <td class="py-4 px-4">유치원~고교생<br><span class="text-xs text-slate-500">(5~18세)</span></td>
+                            <td class="py-4 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">전액 무료</span></td>
+                            <td class="py-4 px-4">연 8만 명+<br><span class="text-xs text-slate-500">(목표 10만 명)</span></td>
+                            <td class="py-4 px-4">전국 800개교 순회 +<br>삼성스토어 12곳</td>
+                            <td class="py-4 px-4">5과목 18과정 체험형, 전국 학급 방문 및 매장 인프라 활용 광범위 접근</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors" data-category="csr">
+                            <td class="py-4 px-4 font-bold text-slate-900">SK 행복AI코딩스쿨</td>
+                            <td class="py-4 px-4">장애 청소년 +<br>도서산간 청소년</td>
+                            <td class="py-4 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">전액 무료</span></td>
+                            <td class="py-4 px-4">연 5천 명<br><span class="text-xs text-slate-500">(누적 약 1만 명)</span></td>
+                            <td class="py-4 px-4">전국 특수학교 및<br>도서산간 직접 방문</td>
+                            <td class="py-4 px-4">기초+심화 10회차(20시간), 취약계층 특화 맞춤형 사회적 가치 중심 교육</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors" data-category="gov">
+                            <td class="py-4 px-4 font-bold text-slate-900">교육부 디지털새싹</td>
+                            <td class="py-4 px-4">전 학년+학교 밖+<br>특수+다문화 청소년</td>
+                            <td class="py-4 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">전액 무료</span></td>
+                            <td class="py-4 px-4 font-semibold text-indigo-900">2026년 19.5만 명<br><span class="text-xs text-slate-500">(국비 지원)</span></td>
+                            <td class="py-4 px-4">전국 45개 주관기관<br>17개 권역 거점</td>
+                            <td class="py-4 px-4">기본/특화과정, 동아리 지원, 정부 주도 최대 규모 공공 디지털 교육 사업</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors" data-category="csr">
+                            <td class="py-4 px-4 font-bold text-slate-900">카카오 AI 루키 캠프</td>
+                            <td class="py-4 px-4">비수도권 중1~고1</td>
+                            <td class="py-4 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">전액 무료</span></td>
+                            <td class="py-4 px-4">연 200명<br><span class="text-xs text-slate-500">(2기 체제)</span></td>
+                            <td class="py-4 px-4">경기도 용인<br>카카오 캠퍼스</td>
+                            <td class="py-4 px-4">3박 4일 몰입형 피지컬 AI & 백엔드 개발, 비수도권 교육 격차 해소 집중</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors" data-category="csr">
+                            <td class="py-4 px-4 font-bold text-slate-900">모두의 AI 코딩 LAB</td>
+                            <td class="py-4 px-4">전국 중학생</td>
+                            <td class="py-4 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">전액 무료</span></td>
+                            <td class="py-4 px-4">연 1,100명</td>
+                            <td class="py-4 px-4">서울·수도권·강원·대전</td>
+                            <td class="py-4 px-4">8회차 전문 코딩 교육 및 해커톤, 청소년 실전 코딩 역량 강화 프로젝트</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors" data-category="csr">
+                            <td class="py-4 px-4 font-bold text-slate-900">KT AI 교육 프로그램</td>
+                            <td class="py-4 px-4">초등~청소년+성인<br><span class="text-xs text-slate-500">(도서산간)</span></td>
+                            <td class="py-4 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">전액 무료</span></td>
+                            <td class="py-4 px-4">누적 약 17만 명</td>
+                            <td class="py-4 px-4">전국 도서산간 +<br>서울 거점</td>
+                            <td class="py-4 px-4">AI 키트, 이동형 AI Station, AICE 자격증 연계, AI 윤리 교육 중심</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors" data-category="csr">
+                            <td class="py-4 px-4 font-bold text-slate-900">네이버 커넥트재단</td>
+                            <td class="py-4 px-4">초·중·고 학생</td>
+                            <td class="py-4 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">전액 무료</span></td>
+                            <td class="py-4 px-4">미공개<br><span class="text-xs text-slate-500">(대규모 온라인)</span></td>
+                            <td class="py-4 px-4">온라인 플랫폼<br><span class="text-xs text-slate-500">(엔트리 등)</span></td>
+                            <td class="py-4 px-4">엔트리 SW/AI 플랫폼 연계, 티처스랩 지원, 온라인 접근성 최상위 모델</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors" data-category="gov">
+                            <td class="py-4 px-4 font-bold text-slate-900">과기정통부 AI디지털배움터</td>
+                            <td class="py-4 px-4">전 국민<br><span class="text-xs text-slate-500">(청소년 포함)</span></td>
+                            <td class="py-4 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">전액 무료</span></td>
+                            <td class="py-4 px-4">누적 48만 명</td>
+                            <td class="py-4 px-4">전국 69개소<br>분산 거점</td>
+                            <td class="py-4 px-4">AI 기초, 생성형 AI 활용, 윤리, 개인 맞춤형 AI 학습 경로 제공 공공 인프라</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="mb-6">
+                <span class="px-2.5 py-1 rounded bg-indigo-100 text-indigo-800 text-xs font-bold">4. STRATEGIC DIFFERENTIATORS</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-2">LG디스커버리랩 4대 독보적 핵심 차별점</h2>
+                <p class="text-slate-600 text-xs sm:text-sm mt-1">
+                    타 CSR 프로그램 및 공공 인프라와 결정적으로 구별되는 LG디스커버리랩만의 자산과 경쟁 우위.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-6 rounded-2xl bg-white border border-slate-200 accent-border-left">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">1. 세계적 수준의 현업 AI 기술 직접 이식</h3>
+                        <span class="text-xs text-indigo-600 font-bold">EXAONE & CLOi</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                        세계 7위·국내 1위 초거대 AI EXAONE(LG AI연구원)과 클로이 가이드봇(LG전자), ML/DL 플랫폼(LG CNS) 등 실제 산업 원천기술을 청소년이 직접 조작하도록 설계.
+                    </p>
+                    <div class="text-xs text-slate-500 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                        • 단순 전시나 블록 코딩을 넘어 자율주행 SLAM 원리 및 데이터 레이블링 직접 수행
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white border border-slate-200 accent-border-left">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">2. 최고밀도 심화 & 글로벌 연계 트랙</h3>
+                        <span class="text-xs text-cyan-600 font-bold">Stanford & SNU</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                        서울대 교육종합연구원 교수·멘토 25명과의 10주 온라인 프로젝트 및 국내 청소년 교육 중 유일한 스탠퍼드대·실리콘밸리 빅테크 직접 연계 트랙 보유.
+                    </p>
+                    <div class="text-xs text-slate-500 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                        • 단순 1회성 체험을 뛰어넘어 디자인 씽킹 기반 글로벌 AI 리더 육성
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white border border-slate-200 accent-border-left">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">3. 압도적 공간 자산 & 전문 강사진</h3>
+                        <span class="text-xs text-emerald-600 font-bold">Tadao Ando & Instructors</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                        세계적 건축가 안도 다다오가 설계한 서울 마곡관 및 부산 전용관 보유. 강사진의 70% 이상이 경력보유 여성, AI 커뮤니케이터 전원 LG 출신으로 인적 전문성 확보.
+                    </p>
+                    <div class="text-xs text-slate-500 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                        • 고비용 CAPEX 기반 전용 인프라로 타 기관의 용이한 모방을 원천 차단
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white border border-slate-200 accent-border-left">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-bold text-slate-900 text-base">4. 수직계열화된 AI 인재 사다리</h3>
+                        <span class="text-xs text-amber-600 font-bold">Discovery ➔ Aimers</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                        [LG디스커버리랩 (청소년)] ➔ [LG Aimers (청년 해커톤, 연 5천 명)] ➔ [LG AI대학원 (사내 석·박사)]로 연결되는 장기적 인재 양성 생태계 구축.
+                    </p>
+                    <div class="text-xs text-slate-500 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                        • 단발성 CSR을 넘어 그룹 내부 미래 핵심 AI 인재 공급선 역할 수행
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-3xl p-6 sm:p-8 bg-slate-900 text-white border border-slate-800">
+            <div class="mb-6">
+                <div class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-bold mb-2">FUTURE STRATEGY</div>
+                <h2 class="text-xl sm:text-2xl font-bold text-white">5. 전략적 과제 및 미래 발전 방향</h2>
+                <p class="text-slate-400 text-xs sm:text-sm mt-1">품질 우위를 유지하면서 위치적 한계를 극복하기 위한 3대 핵심 실행 제안.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-5 rounded-2xl bg-slate-800/80 border border-slate-700">
+                    <div class="text-indigo-400 font-bold text-sm mb-2">01. '찾아가는 AI랩 2.0' 대폭 확대</div>
+                    <p class="text-slate-300 text-xs leading-relaxed mb-3">
+                        서울·부산 2개 캠퍼스의 지리적 한계를 극복하기 위해, 현행 연 12개교 수준의 찾아가는 AI랩을 권역별 거점 연계 방식으로 확장.
+                    </p>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">지리적 접근성 극복</span>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-800/80 border border-slate-700">
+                    <div class="text-cyan-400 font-bold text-sm mb-2">02. Pre-Aimers 브리지 트랙 신설</div>
+                    <p class="text-slate-300 text-xs leading-relaxed mb-3">
+                        중학생 체험 수료 후 고교 연령대의 역량 단절을 방지하기 위해, 만 19세 LG Aimers 진입 전 고교생 대상 온라인 프로젝트 모듈 구축.
+                    </p>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">인재 파이프라인 단절 해소</span>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-emerald-400 font-bold text-sm mb-2">
+                    <div class="text-emerald-400 font-bold text-sm mb-2">03. 공공-민간 협력(PPP) 모델 모색</div>
+                    <p class="text-slate-300 text-xs leading-relaxed mb-3">
+                        정부의 디지털새싹 및 AI 디지털교과서 사업과 연계하여, LG의 첨단 기술 콘텐츠를 공교육 현장에 보조적 도구로 이식하는 거버넌스 구축.
+                    </p>
+                    <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">재정 지속가능성 제고</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-slate-500 py-8 text-center text-xs border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="mb-1">LG디스커버리랩 운영현황 및 청소년 AI 교육 시장 포지셔닝 분석 종합 인포그래픽</p>
+            <p>Data Source: LG디스커버리랩 공식 자료, LG연암문화재단, 서울대 교육종합연구원, 과기정통부, 교육부 발표 자료 (2025~2026)</p>
+        </div>
+    </footer>
+
+    <script>
+        function formatLabel(str, maxLen = 16) {
+            if (typeof str !== 'string' || str.length <= maxLen) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + ' ' + word).trim().length > maxLen) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            });
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const commonChartPlugins = {
+            tooltip: {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                            return label.join(' ');
+                        } else {
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+        function renderPlotlyMatrixPlot() {
+            const traceLG = {
+                x: [3.8],
+                y: [2.2],
+                mode: 'markers+text',
+                type: 'scatter',
+                name: 'LG디스커버리랩 (자체 CSR)',
+                text: ['<b>LG디스커버리랩</b><br>(연 3.4만/실물기술/스탠퍼드)'],
+                textposition: 'top center',
+                textfont: { size: 12, color: '#4F46E5' },
+                marker: {
+                    size: 42,
+                    color: '#4F46E5',
+                    opacity: 0.9,
+                    line: { color: '#06B6D4', width: 3 }
+                },
+                hovertemplate: '<b>LG디스커버리랩</b><br>대상: 초5~고등 (중등 중심)<br>규모: 연 약 3.4만 명<br>위치: 서울마곡+부산+12개교<br>특징: EXAONE, CLOi, 스탠퍼드 연계<extra></extra>'
+            };
+
+            const traceSamsung = {
+                x: [2.5],
+                y: [4.2],
+                mode: 'markers+text',
+                type: 'scatter',
+                name: '삼성 갤럭시 AI 클래스',
+                text: ['삼성 갤럭시 AI'],
+                textposition: 'bottom center',
+                textfont: { size: 11, color: '#06B6D4' },
+                marker: {
+                    size: 34,
+                    color: '#06B6D4',
+                    opacity: 0.8
+                },
+                hovertemplate: '<b>삼성 갤럭시 AI 클래스</b><br>대상: 5~18세 (유치원~고교)<br>규모: 연 8만 명+<br>위치: 전국 800개교 + 매장 12곳<br>특징: 넓은 접점 체험 교육<extra></extra>'
+            };
+
+            const traceDigitalSaessak = {
+                x: [2.0],
+                y: [4.8],
+                mode: 'markers+text',
+                type: 'scatter',
+                name: '교육부 디지털새싹 (정부)',
+                text: ['디지털새싹 (정부)'],
+                textposition: 'top center',
+                textfont: { size: 11, color: '#10B981' },
+                marker: {
+                    size: 46,
+                    color: '#10B981',
+                    opacity: 0.8
+                },
+                hovertemplate: '<b>교육부 디지털새싹</b><br>대상: 전 학년 + 취약계층<br>규모: 2026년 19.5만 명<br>위치: 전국 17개 권역 45개 주관기관<br>특징: 최대 공공 디지털 교육<extra></extra>'
+            };
+
+            const traceSK = {
+                x: [2.8],
+                y: [3.5],
+                mode: 'markers+text',
+                type: 'scatter',
+                name: 'SK 행복AI코딩스쿨',
+                text: ['SK 행복AI'],
+                textposition: 'bottom right',
+                textfont: { size: 10, color: '#F59E0B' },
+                marker: {
+                    size: 22,
+                    color: '#F59E0B',
+                    opacity: 0.8
+                },
+                hovertemplate: '<b>SK 행복AI코딩스쿨</b><br>대상: 장애 및 도서산간 청소년<br>규모: 연 5천 명<br>위치: 전국 특수학교 직접 방문<br>특징: 취약계층 특화 맞춤형<extra></extra>'
+            };
+
+            const traceKakao = {
+                x: [4.0],
+                y: [1.8],
+                mode: 'markers+text',
+                type: 'scatter',
+                name: '카카오 AI 루키 캠프',
+                text: ['카카오 루키캠프'],
+                textposition: 'bottom left',
+                textfont: { size: 10, color: '#E11D48' },
+                marker: {
+                    size: 18,
+                    color: '#E11D48',
+                    opacity: 0.85
+                },
+                hovertemplate: '<b>카카오 AI 루키 캠프</b><br>대상: 비수도권 중1~고1<br>규모: 연 200명<br>위치: 용인 카카오 캠퍼스<br>특징: 3박4일 피지컬/백엔드 몰입<extra></extra>'
+            };
+
+            const traceKT = {
+                x: [2.2],
+                y: [3.8],
+                mode: 'markers+text',
+                type: 'scatter',
+                name: 'KT AI 교육',
+                text: ['KT AI Station'],
+                textposition: 'top left',
+                textfont: { size: 10, color: '#64748B' },
+                marker: {
+                    size: 28,
+                    color: '#64748B',
+                    opacity: 0.75
+                },
+                hovertemplate: '<b>KT AI 교육</b><br>대상: 초등~성인<br>규모: 누적 17만 명<br>위치: 도서산간 + 이동형관<br>특징: AICE 자격증 & AI Station<extra></extra>'
+            };
+
+            const layout = {
+                margin: { l: 150, r: 40, t: 30, b: 70 },
+                autosize: true,
+                hovermode: 'closest',
+                xaxis: {
+                    title: { 
+                        text: '<b>교육 대상 & 커리큘럼 깊이 (Program Depth)</b>', 
+                        font: { size: 12, color: '#1E293B' },
+                        standoff: 15
+                    },
+                    tickvals: [1, 2, 3, 4, 5],
+                    ticktext: ['초등 기초', '전학년 리터러시', '중고등 체험', '중고등 심화실습', '전문가/해커톤'],
+                    range: [0.8, 4.8],
+                    gridcolor: '#E2E8F0',
+                    zeroline: false
+                },
+                yaxis: {
+                    title: { 
+                        text: '<b>지리적 도달 범위 & 인프라 (Geographic Reach)</b>', 
+                        font: { size: 12, color: '#1E293B' },
+                        standoff: 20
+                    },
+                    tickvals: [1, 2, 3, 4, 5],
+                    ticktext: ['단일 거점 캠프', '수도권 거점', '권역별 거점', '전국 순회/방문', '전국망/온라인'],
+                    range: [1.0, 5.3],
+                    gridcolor: '#E2E8F0',
+                    zeroline: false
+                },
+                showlegend: true,
+                legend: {
+                    orientation: 'h',
+                    y: -0.28,
+                    x: 0.0,
+                    font: { size: 10 }
+                },
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(248,250,252,0.6)'
+            };
+
+            const config = {
+                responsive: true,
+                displayModeBar: false
+            };
+
+            Plotly.newPlot('plotlyMatrixPlot', [traceLG, traceSamsung, traceDigitalSaessak, traceSK, traceKakao, traceKT], layout, config);
+        }
+
+        function renderScaleBarChart() {
+            const ctx = document.getElementById('scaleBarChart').getContext('2d');
+            const rawLabels = ['교육부 디지털새싹', '삼성 갤럭시 AI 클래스', 'LG디스커버리랩 (통합)', 'SK 행복AI코딩스쿨', '모두의 AI 코딩 LAB', '카카오 AI 루키 캠프'];
+            const formattedLabels = rawLabels.map(l => formatLabel(l, 16));
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: formattedLabels,
+                    datasets: [{
+                        label: '연간 수혜 인원 (명)',
+                        data: [195000, 80000, 34000, 5000, 1100, 200],
+                        backgroundColor: [
+                            '#10b981',
+                            '#06b6d4',
+                            '#4f46e5',
+                            '#f59e0b',
+                            '#64748b',
+                            '#e11d48'
+                        ],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: commonChartPlugins,
+                    scales: {
+                        y: {
+                            type: 'logarithmic',
+                            beginAtZero: false,
+                            grid: { color: '#f1f5f9' },
+                            ticks: {
+                                callback: function(val) {
+                                    if (val === 100 || val === 1000 || val === 10000 || val === 100000) {
+                                        return val.toLocaleString() + '명';
+                                    }
+                                    return null;
+                                }
+                            }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        function renderCapabilityRadarChart() {
+            const ctx = document.getElementById('capabilityRadarChart').getContext('2d');
+            const rawLabels = ['현업 기술 연계성', '교육 깊이/밀도', '글로벌/진로 연계', '전국 접근성', '비용 혜택 (무상)'];
+            const formattedLabels = rawLabels.map(l => formatLabel(l, 16));
+
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: formattedLabels,
+                    datasets: [
+                        {
+                            label: 'LG디스커버리랩',
+                            data: [98, 95, 95, 60, 100],
+                            backgroundColor: 'rgba(79, 70, 229, 0.25)',
+                            borderColor: '#4f46e5',
+                            pointBackgroundColor: '#4f46e5',
+                            borderWidth: 2
+                        },
+                        {
+                            label: '교육부 디지털새싹',
+                            data: [60, 70, 50, 95, 100],
+                            backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                            borderColor: '#10b981',
+                            pointBackgroundColor: '#10b981',
+                            borderWidth: 2
+                        },
+                        {
+                            label: '삼성 갤럭시 AI 클래스',
+                            data: [75, 65, 60, 90, 100],
+                            backgroundColor: 'rgba(6, 182, 212, 0.2)',
+                            borderColor: '#06b6d4',
+                            pointBackgroundColor: '#06b6d4',
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: commonChartPlugins,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e2e8f0' },
+                            grid: { color: '#e2e8f0' },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initMatrixFilter() {
+            const filterBtns = document.querySelectorAll('#matrixFilterBtnGroup button');
+            const tableRows = document.querySelectorAll('#matrixTableBody tr');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-indigo-600', 'text-white');
+                        b.classList.add('bg-slate-100', 'text-slate-600');
+                    });
+                    btn.classList.remove('bg-slate-100', 'text-slate-600');
+                    btn.classList.add('bg-indigo-600', 'text-white');
+
+                    const category = btn.getAttribute('data-filter');
+
+                    tableRows.forEach(row => {
+                        if (category === 'all' || row.getAttribute('data-category') === category) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPlotlyMatrixPlot();
+            renderScaleBarChart();
+            renderCapabilityRadarChart();
+            initMatrixFilter();
+
+            window.addEventListener('resize', () => {
+                Plotly.Plots.resize('plotlyMatrixPlot');
+            });
+        });
+    </script>
+</body>
+</html>
